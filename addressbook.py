@@ -3,6 +3,7 @@
 from collections import UserDict
 from datetime import datetime, timedelta
 import re
+import pickle
 import config
 
 
@@ -178,3 +179,16 @@ class AddressBook(UserDict):
             result.append(str(record))
 
         return "\n".join(result)
+
+
+def save_data(book, filename="addressbook.pkl"):
+    with open(filename, "wb") as f:
+        pickle.dump(book, f)
+
+
+def load_data(filename="addressbook.pkl"):
+    try:
+        with open(filename, "rb") as f:
+            return pickle.load(f)
+    except FileNotFoundError:
+        return AddressBook()

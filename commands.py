@@ -1,5 +1,7 @@
 
-from addressbook import AddressBook, Record, Phone, Birthday
+from addressbook import (
+    Record, Phone, Birthday, save_data, load_data
+)
 import config
 
 
@@ -8,7 +10,7 @@ class BotCommands:
     done = False
 
     def __init__(self):
-        self.book = AddressBook()
+        self.book = load_data()
 
     def input_validator(func):
         def inner(self, params):
@@ -207,6 +209,7 @@ class BotCommands:
 
     @input_validator
     def exit_handler(self, params):
+        save_data(self.book)
         self.done = True
         return config.GOODBYE_MESSAGE
 
@@ -216,6 +219,7 @@ class BotCommands:
         }
 
     def close_handler(self, params):
+        save_data(self.book)
         return self.exit_handler(params)
 
     def close_helper(self):
